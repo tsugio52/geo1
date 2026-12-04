@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>高校数学A：図形の性質（幾何）ビジュアル・マスターラボ</title>
+<style>
+:root {
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --surface-alt: #eef2f7;
+  --navy: #1b365d;
+  --navy-light: #2b4c7e;
+  --accent: #d96b27;
+  --accent-soft: #fff3eb;
+  --teal: #1d7a74;
+  --teal-soft: #e6f4f3;
+  --purple: #7c3aed;
+  --purple-soft: #f3e8ff;
+  --danger: #c0392b;
+  --danger-soft: #fdecea;
+  --gold: #b45309;
+  --gold-soft: #fef3c7;
+  --text: #1e293b;
+  --muted: #5a6a82;
+  --border: #d5dde8;
+  --radius: 10px;
+  --shadow: 0 2px 8px rgba(27, 54, 93, 0.08);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+}
+header {
+  background: var(--navy);
+  color: #fff;
+  padding: 20px 24px 16px;
+  border-bottom: 4px solid var(--accent);
+}
+header .meta { font-size: 0.84rem; opacity: 0.85; letter-spacing: 0.04em; }
+header h1 { margin: 4px 0 4px; font-size: 1.48rem; font-weight: 700; }
+header p { margin: 0; font-size: 0.92rem; opacity: 0.92; }
+.tabs {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  background: var(--surface); padding: 10px 20px;
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; z-index: 20;
+}
+.tab-btn {
+  border: 1px solid var(--border); background: var(--surface-alt); color: var(--navy);
+  padding: 9px 15px; border-radius: 8px; cursor: pointer;
+  font-size: 0.9rem; font-weight: 600; transition: all 0.15s ease;
+}
+.tab-btn:hover { background: #e1e8f2; }
+.tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+main { max-width: 1120px; margin: 20px auto 48px; padding: 0 18px; }
+.panel { display: none; }
+.panel.active { display: block; }
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 18px 22px; margin-bottom: 18px;
+  box-shadow: var(--shadow);
+}
+.card h2 {
+  margin: 0 0 10px; font-size: 1.18rem; color: var(--navy);
+  border-left: 4px solid var(--accent); padding-left: 10px;
+}
+.card h3 { margin: 14px 0 8px; font-size: 1.02rem; color: var(--navy-light); }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  border: 1px solid var(--navy); background: var(--navy); color: #fff;
+  padding: 7px 13px; border-radius: 7px; cursor: pointer;
+  font-size: 0.86rem; font-weight: 600; transition: all 0.15s;
+}
+.btn:hover { background: var(--navy-light); }
+.btn.secondary { background: var(--surface); color: var(--navy); }
+.btn.secondary:hover { background: var(--surface-alt); }
+.btn.accent { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.teal { background: var(--teal); border-color: var(--teal); color: #fff; }
+.btn.active-mode { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 7px; margin: 8px 0; align-items: center; }
+
+.callout {
+  background: var(--surface-alt); border-left: 4px solid var(--navy);
+  padding: 12px 15px; border-radius: 0 8px 8px 0; margin: 10px 0; font-size: 0.92rem;
+}
+.callout.accent { background: var(--accent-soft); border-left-color: var(--accent); }
+.callout.teal { background: var(--teal-soft); border-left-color: var(--teal); }
+.callout.danger { background: var(--danger-soft); border-left-color: var(--danger); }
+.callout.purple { background: var(--purple-soft); border-left-color: var(--purple); }
+
+.badge {
+  display: inline-block; padding: 2px 9px; border-radius: 999px;
+  font-size: 0.78rem; font-weight: 700; background: var(--surface-alt);
+  color: var(--navy); border: 1px solid var(--border);
+}
+.badge.accent { background: var(--accent-soft); color: var(--accent); border-color: #f3c6a7; }
+.badge.teal { background: var(--teal-soft); color: var(--teal); border-color: #a9dad6; }
+.badge.danger { background: var(--danger-soft); color: var(--danger); border-color: #f2b8b5; }
+.badge.purple { background: var(--purple-soft); color: var(--purple); border-color: #d8b4fe; }
+
+.svg-stage {
+  background: #fbfcfe;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.drag-pt { cursor: grab; }
+.drag-pt:active { cursor: grabbing; }
+
+.toggle-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 11px; border-radius: 999px; border: 1.5px solid var(--border);
+  background: #fff; font-size: 0.83rem; font-weight: 700; cursor: pointer;
+  transition: all 0.15s;
+}
+.toggle-chip input { margin: 0; cursor: pointer; }
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+
+.math-box {
+  background: #0f172a; color: #f8fafc; padding: 13px 16px; border-radius: 8px;
+  font-family: "Cambria Math", "Georgia", "Times New Roman", serif;
+  font-size: 1.05rem; line-height: 1.75; margin: 10px 0;
+}
+.frac {
+  display: inline-flex; flex-direction: column; align-items: center;
+  vertical-align: middle; margin: 0 3px; font-size: 0.92em; line-height: 1.15;
+}
+.frac .num { border-bottom: 1.5px solid currentColor; padding: 0 4px 1px; }
+.frac .den { padding: 1px 4px 0; }
+
+.info-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-top: 10px;
+}
+.stat-tile {
+  background: var(--surface-alt); border: 1px solid var(--border);
+  border-radius: 8px; padding: 9px 12px; font-size: 0.85rem;
+}
+.stat-tile strong { display: block; color: var(--navy); font-size: 0.95rem; margin-bottom: 2px; }
+
+table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.86rem; }
+th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+th { background: var(--surface-alt); color: var(--navy); }
+.quiz-box {
+  border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px;
+  margin-bottom: 12px; background: #fff;
+}
+.small { font-size: 0.84rem; color: var(--muted); }
+footer {
+  text-align: center; padding: 16px; color: var(--muted);
+  font-size: 0.82rem; border-top: 1px solid var(--border); background: var(--surface);
+}
+@media (max-width: 640px) {
+  header { padding: 14px 16px; }
+  header h1 { font-size: 1.18rem; }
+  .tabs { padding: 8px 10px; overflow-x: auto; flex-wrap: nowrap; }
+  .tab-btn { white-space: nowrap; flex-shrink: 0; font-size: 0.82rem; padding: 8px 10px; }
+  main { padding: 0 10px; }
+  .card { padding: 14px; }
+  .math-box { font-size: 0.95rem; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="meta">高校数学A「図形の性質」完全マスター ／ スタンドアローン・インタラクティブ幾何ラボ</div>
+  <h1>高校幾何ビジュアル・マスターラボ</h1>
+  <p>点を指やマウスでぐりぐり動かしながら、三角形の五心・オイラー線・チェバ／メネラウス・円周角・接弦・方べきの定理を直感で掴む</p>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button class="tab-btn active" onclick="openTab('t1', this)">1. 三角形の五心＆オイラー線</button>
+  <button class="tab-btn" onclick="openTab('t2', this)">2. チェバ＆メネラウスの定理</button>
+  <button class="tab-btn" onclick="openTab('t3', this)">3. 円の性質・接弦・方べきの定理</button>
+  <button class="tab-btn" onclick="openTab('t4', this)">4. 定理まとめ＆確認クイズ (6問)</button>
+</nav>
+
+<main>
+  <!-- TAB 1: TRIANGLE CENTERS & EULER LINE -->
+  <section id="t1" class="panel active">
+    <div class="card">
+      <h2>三角形の五心＆オイラー線ラボ（頂点 A, B, C をドラッグ！）</h2>
+      <p class="small">頂点を動かして、<strong>鋭角・直角・鈍角三角形</strong>で外心や垂心がどこへ移動するか、そして <strong>O・G・H が常に一直線（オイラー線）に並ぶ奇跡</strong>を体感しましょう。</p>
+
+      <div class="btn-row">
+        <label class="toggle-chip"><input type="checkbox" id="chk-G" checked onchange="drawCenters()"><span class="dot" style="background:#1d7a74;"></span>重心 G</label>
+        <label class="toggle-chip"><input type="checkbox" id="chk-O" checked onchange="drawCenters()"><span class="dot" style="background:#2563eb;"></span>外心 O（外接円）</label>
+        <label class="toggle-chip"><input type="checkbox" id="chk-I" checked onchange="drawCenters()"><span class="dot" style="background:#d96b27;"></span>内心 I（内接円）</label>
+        <label class="toggle-chip"><input type="checkbox" id="chk-H" checked onchange="drawCenters()"><span class="dot" style="background:#c0392b;"></span>垂心 H</label>
+        <label class="toggle-chip"><input type="checkbox" id="chk-E" checked onchange="drawCenters()"><span class="dot" style="background:#7c3aed;"></span>オイラー線 (O-G-H)</label>
+        <label class="toggle-chip"><input type="checkbox" id="chk-aux" checked onchange="drawCenters()">補助線を表示</label>
+      </div>
+
+      <div class="btn-row">
+        <span class="small" style="font-weight:700;">形のプリセット：</span>
+        <button class="btn secondary" style="padding:5px 10px;font-size:0.8rem;" onclick="presetTri('acute')">鋭角三角形</button>
+        <button class="btn secondary" style="padding:5px 10px;font-size:0.8rem;" onclick="presetTri('right')">直角三角形</button>
+        <button class="btn secondary" style="padding:5px 10px;font-size:0.8rem;" onclick="presetTri('obtuse')">鈍角三角形</button>
+        <button class="btn secondary" style="padding:5px 10px;font-size:0.8rem;" onclick="presetTri('equi')">正三角形（4心が一致！）</button>
+      </div>
+
+      <div class="svg-stage" style="margin-top:8px;">
+        <svg id="svg-centers" viewBox="0 0 760 400" width="100%" style="display:block;"></svg>
+      </div>
+
+      <div class="info-grid" id="centers-readout"></div>
+      <div class="callout purple" style="margin-top:10px;" id="euler-box"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: CEVA & MENELAUS -->
+  <section id="t2" class="panel">
+    <div class="card">
+      <h2>チェバの定理 ＆ メネラウスの定理（なぜ積が必ず 1 になる？）</h2>
+      <p class="small">赤い操作点をドラッグして自由に動かしてみてください。どれだけ形をゆがめても、<strong>「頂点 → 分点 → 頂点 → 分点…」と1周した比の積が常に 1.000</strong> になることをリアルタイムで確かめられます。</p>
+
+      <div class="btn-row">
+        <button class="btn active-mode" id="cm-ceva" onclick="setCMMode('ceva')">① チェバの定理（1点で交わる3直線）</button>
+        <button class="btn secondary" id="cm-menelaus" onclick="setCMMode('menelaus')">② メネラウスの定理（三角形を貫く1直線）</button>
+        <button class="btn teal" onclick="animateCMTrace()">✨ たどり順をハイライト再生</button>
+        <button class="btn secondary" onclick="resetCM()">↺ 初期位置へ</button>
+      </div>
+
+      <div class="svg-stage" style="margin-top:8px;">
+        <svg id="svg-cm" viewBox="0 0 760 400" width="100%" style="display:block;"></svg>
+      </div>
+
+      <div class="math-box" id="cm-formula"></div>
+      <div class="callout teal" id="cm-tip"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: CIRCLE THEOREMS -->
+  <section id="t3" class="panel">
+    <div class="card">
+      <h2>円の性質ラボ：円周角・内接四角形・接弦定理・方べきの定理</h2>
+      <p class="small">モードを切り替えて、<strong>オレンジ色の点</strong>をドラッグしてください。不変量（変わらない角度や積）が浮かび上がります。</p>
+
+      <div class="btn-row">
+        <button class="btn active-mode" id="cir-inscribed" onclick="setCirMode('inscribed')">① 円周角 ＆ 内接四角形</button>
+        <button class="btn secondary" id="cir-tangent" onclick="setCirMode('tangent')">② 接弦定理</button>
+        <button class="btn secondary" id="cir-power" onclick="setCirMode('power')">③ 方べきの定理（円の内側 ⇄ 外側）</button>
+      </div>
+
+      <div class="svg-stage" style="margin-top:8px;">
+        <svg id="svg-cir" viewBox="0 0 760 400" width="100%" style="display:block;"></svg>
+      </div>
+
+      <div class="math-box" id="cir-formula"></div>
+      <div class="callout accent" id="cir-tip"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: CHEAT SHEET & QUIZ -->
+  <section id="t4" class="panel">
+    <div class="card">
+      <h2>高校数学A「図形の性質」重要定理まとめ</h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <tr><th>定理・概念</th><th>定義・作図</th><th>入試で使う最重要ポイント</th></tr>
+          <tr><td><strong>重心 G</strong></td><td>3本の中線の交点</td><td>各中線を <strong>2 : 1</strong> に内分。面積を6等分する。</td></tr>
+          <tr><td><strong>外心 O</strong></td><td>3辺の垂直二等分線の交点</td><td>外接円の中心（OA = OB = OC）。<strong>鈍角三角形では外部</strong>、直角三角形では斜辺の中点。</td></tr>
+          <tr><td><strong>内心 I</strong></td><td>3つの内角の二等分線の交点</td><td>内接円の中心。3辺への距離が等しい（面積 S = 1/2・r(a+b+c)）。</td></tr>
+          <tr><td><strong>垂心 H</strong></td><td>3頂点から対辺への垂線の交点</td><td><strong>鈍角三角形では外部</strong>。O, G, H は一直線（オイラー線）で <strong>OG : GH = 1 : 2</strong>。</td></tr>
+          <tr><td><strong>チェバの定理</strong></td><td>3頂点と1点Oを結ぶ直線</td><td>「頂点→分点→頂点→分点→頂点→分点」と1周して比の積 = 1。</td></tr>
+          <tr><td><strong>メネラウスの定理</strong></td><td>三角形と1直線（キツネ型）</td><td>外分点を含む1周で比の積 = 1。どの三角形とどの直線を選ぶかがカギ。</td></tr>
+          <tr><td><strong>接弦定理</strong></td><td>接線と弦がつくる角</td><td>接線と弦の角 ＝ その弦の反対側の弧に対する円周角。</td></tr>
+          <tr><td><strong>方べきの定理</strong></td><td>円と2直線の交点P</td><td>Pが円内でも円外でも <strong>PA・PB = PC・PD</strong>。接線なら <strong>PA・PB = PT²</strong>。</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>実戦確認クイズ（全6問）</h2>
+      <p class="small">ラボで動かしたイメージを思い出しながら解いてみましょう。</p>
+      <div id="quiz-area"></div>
+    </div>
+  </section>
+</main>
+
+<footer>高校数学A「図形の性質」ビジュアル・マスターラボ ／ 完全スタンドアローン HTML（オフライン動作）</footer>
+
+<script>
+// === COMMON UTILS ===
+function openTab(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function dist(a, b) { return Math.hypot(a.x - b.x, a.y - b.y); }
+function mid(a, b) { return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; }
+function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+function lineIntersect(p1, p2, p3, p4) {
+  const x1 = p1.x, y1 = p1.y, x2 = p2.x, y2 = p2.y;
+  const x3 = p3.x, y3 = p3.y, x4 = p4.x, y4 = p4.y;
+  const denom = (x1 - x2) * (y3 - y4) - (y1 - y2) * (x3 - x4);
+  if (Math.abs(denom) < 1e-6) return null;
+  const px = ((x1 * y2 - y1 * x2) * (x3 - x4) - (x1 - x2) * (x3 * y4 - y3 * x4)) / denom;
+  const py = ((x1 * y2 - y1 * x2) * (y3 - y4) - (y1 - y2) * (x3 * y4 - y3 * x4)) / denom;
+  return { x: px, y: py };
+}
+
+function footOfPerp(p, a, b) {
+  const dx = b.x - a.x, dy = b.y - a.y;
+  const len2 = dx * dx + dy * dy;
+  if (len2 < 1e-6) return { x: a.x, y: a.y };
+  const t = ((p.x - a.x) * dx + (p.y - a.y) * dy) / len2;
+  return { x: a.x + t * dx, y: a.y + t * dy };
+}
+
+function angleDeg(a, v, b) {
+  const v1x = a.x - v.x, v1y = a.y - v.y;
+  const v2x = b.x - v.x, v2y = b.y - v.y;
+  const d1 = Math.hypot(v1x, v1y), d2 = Math.hypot(v2x, v2y);
+  if (d1 < 1e-6 || d2 < 1e-6) return 0;
+  const c = clamp((v1x * v2x + v1y * v2y) / (d1 * d2), -1, 1);
+  return Math.acos(c) * 180 / Math.PI;
+}
+
+function svgPoint(svg, evt) {
+  const pt = svg.createSVGPoint();
+  pt.x = evt.clientX;
+  pt.y = evt.clientY;
+  return pt.matrixTransform(svg.getScreenCTM().inverse());
+}
+
+// ==================================================
+// TAB 1: TRIANGLE CENTERS & EULER LINE
+// ==================================================
+let tri = {
+  A: { x: 320, y: 75 },
+  B: { x: 165, y: 320 },
+  C: { x: 565, y: 310 }
+};
+let dragTriKey = null;
+
+function presetTri(type) {
+  if (type === 'acute') {
+    tri = { A: { x: 320, y: 75 }, B: { x: 165, y: 320 }, C: { x: 565, y: 310 } };
+  } else if (type === 'right') {
+    tri = { A: { x: 220, y: 90 }, B: { x: 220, y: 320 }, C: { x: 540, y: 320 } };
+  } else if (type === 'obtuse') {
+    tri = { A: { x: 255, y: 155 }, B: { x: 170, y: 315 }, C: { x: 580, y: 315 } };
+  } else if (type === 'equi') {
+    const cx = 380, cy = 225, R = 145;
+    tri = {
+      A: { x: cx, y: cy - R },
+      B: { x: cx - R * Math.cos(Math.PI / 6), y: cy + R * Math.sin(Math.PI / 6) },
+      C: { x: cx + R * Math.cos(Math.PI / 6), y: cy + R * Math.sin(Math.PI / 6) }
+    };
+  }
+  drawCenters();
+}
+
+function computeCenters(A, B, C) {
+  const a = dist(B, C), b = dist(C, A), c = dist(A, B);
+  const G = { x: (A.x + B.x + C.x) / 3, y: (A.y + B.y + C.y) / 3 };
+  const peri = a + b + c;
+  const I = { x: (a * A.x + b * B.x + c * C.x) / peri, y: (a * A.y + b * B.y + c * C.y) / peri };
+
+  const D = 2 * (A.x * (B.y - C.y) + B.x * (C.y - A.y) + C.x * (A.y - B.y));
+  let O = null, H = null, rOut = 0, rIn = 0;
+  if (Math.abs(D) > 1e-3) {
+    const A2 = A.x * A.x + A.y * A.y;
+    const B2 = B.x * B.x + B.y * B.y;
+    const C2 = C.x * C.x + C.y * C.y;
+    O = {
+      x: (A2 * (B.y - C.y) + B2 * (C.y - A.y) + C2 * (A.y - B.y)) / D,
+      y: (A2 * (C.x - B.x) + B2 * (A.x - C.x) + C2 * (B.x - A.x)) / D
+    };
+    rOut = dist(O, A);
+    H = { x: A.x + B.x + C.x - 2 * O.x, y: A.y + B.y + C.y - 2 * O.y };
+    const area = Math.abs(D) / 4;
+    rIn = (2 * area) / peri;
+  }
+  return { a, b, c, G, I, O, H, rOut, rIn };
+}
+
+function drawCenters() {
+  const svg = document.getElementById('svg-centers');
+  const { A, B, C } = tri;
+  const { G, I, O, H, rOut, rIn } = computeCenters(A, B, C);
+  const showG = document.getElementById('chk-G').checked;
+  const showO = document.getElementById('chk-O').checked;
+  const showI = document.getElementById('chk-I').checked;
+  const showH = document.getElementById('chk-H').checked;
+  const showE = document.getElementById('chk-E').checked;
+  const showAux = document.getElementById('chk-aux').checked;
+
+  let s = '';
+  // Subtle grid
+  s += `<defs><pattern id="gr1" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M 25 0 L 0 0 0 25" fill="none" stroke="#edf2f7" stroke-width="0.9"/></pattern></defs>`;
+  s += `<rect width="760" height="400" fill="url(#gr1)"/>`;
+
+  // Circumcircle & Incircle
+  if (showO && O && rOut < 1200) {
+    s += `<circle cx="${O.x.toFixed(1)}" cy="${O.y.toFixed(1)}" r="${rOut.toFixed(1)}" fill="rgba(37,99,235,0.05)" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="6 4"/>`;
+  }
+  if (showI && rIn > 1) {
+    s += `<circle cx="${I.x.toFixed(1)}" cy="${I.y.toFixed(1)}" r="${rIn.toFixed(1)}" fill="rgba(217,107,39,0.09)" stroke="#d96b27" stroke-width="1.8"/>`;
+  }
+
+  // Auxiliary lines
+  if (showAux) {
+    if (showG) {
+      const mA = mid(B, C), mB = mid(C, A), mC = mid(A, B);
+      s += `<g stroke="#1d7a74" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.65">
+        <line x1="${A.x}" y1="${A.y}" x2="${mA.x}" y2="${mA.y}"/>
+        <line x1="${B.x}" y1="${B.y}" x2="${mB.x}" y2="${mB.y}"/>
+        <line x1="${C.x}" y1="${C.y}" x2="${mC.x}" y2="${mC.y}"/>
+      </g>`;
+    }
+    if (showO && O) {
+      const mA = mid(B, C), mB = mid(C, A), mC = mid(A, B);
+      s += `<g stroke="#2563eb" stroke-width="1.1" stroke-dasharray="3 3" opacity="0.55">
+        <line x1="${O.x}" y1="${O.y}" x2="${mA.x}" y2="${mA.y}"/>
+        <line x1="${O.x}" y1="${O.y}" x2="${mB.x}" y2="${mB.y}"/>
+        <line x1="${O.x}" y1="${O.y}" x2="${mC.x}" y2="${mC.y}"/>
+      </g>`;
+    }
+    if (showI) {
+      s += `<g stroke="#d96b27" stroke-width="1.1" stroke-dasharray="3 3" opacity="0.55">
+        <line x1="${A.x}" y1="${A.y}" x2="${I.x}" y2="${I.y}"/>
+        <line x1="${B.x}" y1="${B.y}" x2="${I.x}" y2="${I.y}"/>
+        <line x1="${C.x}" y1="${C.y}" x2="${I.x}" y2="${I.y}"/>
+      </g>`;
+    }
+    if (showH && H) {
+      const fA = footOfPerp(A, B, C), fB = footOfPerp(B, C, A), fC = footOfPerp(C, A, B);
+      s += `<g stroke="#c0392b" stroke-width="1.1" stroke-dasharray="3 3" opacity="0.6">
+        <line x1="${A.x}" y1="${A.y}" x2="${fA.x}" y2="${fA.y}"/>
+        <line x1="${B.x}" y1="${B.y}" x2="${fB.x}" y2="${fB.y}"/>
+        <line x1="${C.x}" y1="${C.y}" x2="${fC.x}" y2="${fC.y}"/>
+        <line x1="${H.x}" y1="${H.y}" x2="${fA.x}" y2="${fA.y}"/>
+        <line x1="${H.x}" y1="${H.y}" x2="${fB.x}" y2="${fB.y}"/>
+        <line x1="${H.x}" y1="${H.y}" x2="${fC.x}" y2="${fC.y}"/>
+      </g>`;
+    }
+  }
+
+  // Main Triangle
+  s += `<polygon points="${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}" fill="rgba(27,54,93,0.06)" stroke="#1b365d" stroke-width="2.6" stroke-linejoin="round"/>`;
+
+  // Euler Line
+  if (showE && O && H && dist(O, H) > 2) {
+    const dx = H.x - O.x, dy = H.y - O.y;
+    const len = Math.hypot(dx, dy);
+    const ux = dx / len, uy = dy / len;
+    const p1x = O.x - ux * 40, p1y = O.y - uy * 40;
+    const p2x = H.x + ux * 40, p2y = H.y + uy * 40;
+    s += `<line x1="${p1x.toFixed(1)}" y1="${p1y.toFixed(1)}" x2="${p2x.toFixed(1)}" y2="${p2y.toFixed(1)}" stroke="#7c3aed" stroke-width="2.6" stroke-dasharray="8 4"/>`;
+  }
+
+  // Center points
+  const drawPt = (p, lbl, col, dy = -11) => {
+    if (!p) return '';
+    return `<g pointer-events="none">
+      <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="6" fill="${col}" stroke="#fff" stroke-width="2"/>
+      <text x="${(p.x + 8).toFixed(1)}" y="${(p.y + dy + 14).toFixed(1)}" font-size="13" font-weight="800" fill="${col}">${lbl}</text>
+    </g>`;
+  };
+  if (showO && O) s += drawPt(O, 'O(外心)', '#2563eb', -14);
+  if (showH && H) s += drawPt(H, 'H(垂心)', '#c0392b', 4);
+  if (showI) s += drawPt(I, 'I(内心)', '#d96b27', 6);
+  if (showG) s += drawPt(G, 'G(重心)', '#1d7a74', -14);
+
+  // Draggable vertices A, B, C
+  [['A', A, 0, -16], ['B', B, -18, 6], ['C', C, 16, 6]].forEach(([k, p, ox, oy]) => {
+    s += `<g class="drag-pt" data-tri="${k}">
+      <circle cx="${p.x}" cy="${p.y}" r="18" fill="transparent"/>
+      <circle cx="${p.x}" cy="${p.y}" r="8" fill="#1b365d" stroke="#fff" stroke-width="2.5"/>
+      <text x="${p.x + ox}" y="${p.y + oy}" text-anchor="middle" font-size="15" font-weight="800" fill="#1b365d">${k}</text>
+    </g>`;
+  });
+
+  svg.innerHTML = s;
+
+  // Readouts
+  const angA = angleDeg(B, A, C), angB = angleDeg(A, B, C), angC = angleDeg(A, C, B);
+  const maxAng = Math.max(angA, angB, angC);
+  const triType = Math.abs(maxAng - 90) < 1.2 ? '直角三角形（外心Oは斜辺の中点・垂心Hは直角の頂点）'
+    : (maxAng > 90 ? '鈍角三角形（外心Oと垂心Hが三角形の外側へ飛び出します！）' : '鋭角三角形（五心のうち4心がすべて三角形の内部にあります）');
+
+  document.getElementById('centers-readout').innerHTML = `
+    <div class="stat-tile"><strong>三角形の種類</strong>${triType}</div>
+    <div class="stat-tile"><strong>3つの内角</strong>∠A=${angA.toFixed(1)}° / ∠B=${angB.toFixed(1)}° / ∠C=${angC.toFixed(1)}°</div>
+    <div class="stat-tile"><strong>外接円・内接円の半径</strong>R = ${rOut.toFixed(1)} ／ r = ${rIn.toFixed(1)}</div>
+  `;
+
+  if (O && H) {
+    const dOG = dist(O, G), dGH = dist(G, H);
+    const ratio = dOG > 0.5 ? (dGH / dOG).toFixed(2) : '一致（正三角形）';
+    document.getElementById('euler-box').innerHTML =
+      `<strong>✨ オイラー線の確認：</strong>外心 O・重心 G・垂心 H は常に一直線上に並び、<strong>OG = ${dOG.toFixed(1)}</strong>、<strong>GH = ${dGH.toFixed(1)}</strong> → <strong>OG : GH = 1 : ${ratio}</strong>（常に 1 : 2！）`;
+  }
+}
+
+const svgCenters = document.getElementById('svg-centers');
+svgCenters.addEventListener('pointerdown', e => {
+  const g = e.target.closest('[data-tri]');
+  if (!g) return;
+  dragTriKey = g.getAttribute('data-tri');
+  svgCenters.setPointerCapture(e.pointerId);
+});
+svgCenters.addEventListener('pointermove', e => {
+  if (!dragTriKey) return;
+  const pt = svgPoint(svgCenters, e);
+  tri[dragTriKey] = { x: clamp(pt.x, 35, 725), y: clamp(pt.y, 35, 365) };
+  drawCenters();
+});
+svgCenters.addEventListener('pointerup', () => { dragTriKey = null; });
+svgCenters.addEventListener('pointercancel', () => { dragTriKey = null; });
+
+
+// ==================================================
+// TAB 2: CEVA & MENELAUS LAB
+// ==================================================
+let cmMode = 'ceva';
+let cmTri = { A: { x: 355, y: 65 }, B: { x: 185, y: 325 }, C: { x: 545, y: 325 } };
+let cevaP = { x: 375, y: 220 };
+// For Menelaus: line passes through R on AB (param tR) and Q on AC (param tQ)
+let meneTR = 0.42; // 0..1 on A->B
+let meneTQ = 0.65; // 0..1 on A->C
+let dragCMKey = null;
+let traceStep = -1;
+let traceTimer = null;
+
+function setCMMode(m) {
+  cmMode = m;
+  traceStep = -1;
+  if (traceTimer) { clearInterval(traceTimer); traceTimer = null; }
+  document.getElementById('cm-ceva').className = m === 'ceva' ? 'btn active-mode' : 'btn secondary';
+  document.getElementById('cm-menelaus').className = m === 'menelaus' ? 'btn active-mode' : 'btn secondary';
+  drawCM();
+}
+
+function resetCM() {
+  cevaP = { x: 375, y: 220 };
+  meneTR = 0.42;
+  meneTQ = 0.65;
+  traceStep = -1;
+  drawCM();
+}
+
+function animateCMTrace() {
+  if (traceTimer) clearInterval(traceTimer);
+  traceStep = 0;
+  drawCM();
+  traceTimer = setInterval(() => {
+    traceStep++;
+    if (traceStep > 6) {
+      clearInterval(traceTimer);
+      traceTimer = null;
+      traceStep = -1;
+    }
+    drawCM();
+  }, 650);
+}
+
+function drawCM() {
+  const svg = document.getElementById('svg-cm');
+  const { A, B, C } = cmTri;
+  let s = `<defs><pattern id="gr2" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M 25 0 L 0 0 0 25" fill="none" stroke="#edf2f7" stroke-width="0.9"/></pattern></defs>`;
+  s += `<rect width="760" height="400" fill="url(#gr2)"/>`;
+
+  if (cmMode === 'ceva') {
+    const P = cevaP;
+    const D = lineIntersect(A, P, B, C); // on BC
+    const E = lineIntersect(B, P, C, A); // on CA
+    const F = lineIntersect(C, P, A, B); // on AB
+
+    // Base triangle
+    s += `<polygon points="${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}" fill="rgba(27,54,93,0.06)" stroke="#1b365d" stroke-width="2.5"/>`;
+
+    if (D && E && F) {
+      // Extensions if P is outside
+      s += `<g stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 3">
+        <line x1="${B.x}" y1="${B.y}" x2="${D.x}" y2="${D.y}"/>
+        <line x1="${C.x}" y1="${C.y}" x2="${D.x}" y2="${D.y}"/>
+        <line x1="${C.x}" y1="${C.y}" x2="${E.x}" y2="${E.y}"/>
+        <line x1="${A.x}" y1="${A.y}" x2="${E.x}" y2="${E.y}"/>
+        <line x1="${A.x}" y1="${A.y}" x2="${F.x}" y2="${F.y}"/>
+        <line x1="${B.x}" y1="${B.y}" x2="${F.x}" y2="${F.y}"/>
+      </g>`;
+      // Cevians
+      s += `<g stroke="#1d7a74" stroke-width="1.8">
+        <line x1="${A.x}" y1="${A.y}" x2="${D.x}" y2="${D.y}"/>
+        <line x1="${B.x}" y1="${B.y}" x2="${E.x}" y2="${E.y}"/>
+        <line x1="${C.x}" y1="${C.y}" x2="${F.x}" y2="${F.y}"/>
+      </g>`;
+
+      // Highlight trace step: 0:A->F, 1:F->B, 2:B->D, 3:D->C, 4:C->E, 5:E->A
+      const segs = [[A,F,'#d96b27'],[F,B,'#2563eb'],[B,D,'#d96b27'],[D,C,'#2563eb'],[C,E,'#d96b27'],[E,A,'#2563eb']];
+      if (traceStep >= 0 && traceStep < 6) {
+        const [u, v, col] = segs[traceStep];
+        s += `<line x1="${u.x}" y1="${u.y}" x2="${v.x}" y2="${v.y}" stroke="${col}" stroke-width="6" stroke-linecap="round" opacity="0.85"/>`;
+      }
+
+      // Division points D, E, F
+      [['D', D, 0, 19], ['E', E, 14, -4], ['F', F, -15, -4]].forEach(([lbl, pt, ox, oy]) => {
+        s += `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="5" fill="#1d7a74" stroke="#fff" stroke-width="1.8"/>`;
+        s += `<text x="${(pt.x+ox).toFixed(1)}" y="${(pt.y+oy).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="800" fill="#1d7a74">${lbl}</text>`;
+      });
+
+      const AF = dist(A, F), FB = dist(F, B);
+      const BD = dist(B, D), DC = dist(D, C);
+      const CE = dist(C, E), EA = dist(E, A);
+      const r1 = AF / FB, r2 = BD / DC, r3 = CE / EA;
+      const prod = r1 * r2 * r3;
+
+      document.getElementById('cm-formula').innerHTML = `
+        <span style="color:#fbbf24;font-weight:700;">【チェバの定理】</span>
+        <span class="frac"><span class="num">AF</span><span class="den">FB</span></span> ×
+        <span class="frac"><span class="num">BD</span><span class="den">DC</span></span> ×
+        <span class="frac"><span class="num">CE</span><span class="den">EA</span></span> =
+        <span class="frac"><span class="num">${AF.toFixed(1)}</span><span class="den">${FB.toFixed(1)}</span></span> ×
+        <span class="frac"><span class="num">${BD.toFixed(1)}</span><span class="den">${DC.toFixed(1)}</span></span> ×
+        <span class="frac"><span class="num">${CE.toFixed(1)}</span><span class="den">${EA.toFixed(1)}</span></span> =
+        <strong style="color:#5eead4;font-size:1.25em;">${prod.toFixed(3)}</strong>
+      `;
+      document.getElementById('cm-tip').innerHTML =
+        `<strong>コツ：</strong>「A → F（分点）→ B（頂点）→ D（分点）→ C（頂点）→ E（分点）→ A」と<strong>頂点と分点を交互に1周</strong>します。赤い点 P を三角形の<strong>外側</strong>へ引っ張っても積は 1 のままです！`;
+    }
+
+    // Vertices A, B, C
+    [['A', A, 0, -14], ['B', B, -16, 6], ['C', C, 16, 6]].forEach(([lbl, pt, ox, oy]) => {
+      s += `<circle cx="${pt.x}" cy="${pt.y}" r="5.5" fill="#1b365d"/>
+            <text x="${pt.x+ox}" y="${pt.y+oy}" text-anchor="middle" font-size="15" font-weight="800" fill="#1b365d">${lbl}</text>`;
+    });
+
+    // Draggable P
+    s += `<g class="drag-pt" data-cm="P">
+      <circle cx="${P.x}" cy="${P.y}" r="20" fill="transparent"/>
+      <circle cx="${P.x}" cy="${P.y}" r="9" fill="#d96b27" stroke="#fff" stroke-width="2.5"/>
+      <text x="${P.x + 15}" y="${P.y - 10}" font-size="14" font-weight="800" fill="#d96b27">P（ドラッグ）</text>
+    </g>`;
+
+  } else {
+    // MENELAUS MODE
+    const F = { x: A.x + (B.x - A.x) * meneTR, y: A.y + (B.y - A.y) * meneTR }; // on AB
+    const E = { x: A.x + (C.x - A.x) * meneTQ, y: A.y + (C.y - A.y) * meneTQ }; // on AC
+    const D = lineIntersect(F, E, B, C); // on extension of BC
+
+    // Base triangle
+    s += `<polygon points="${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}" fill="rgba(27,54,93,0.06)" stroke="#1b365d" stroke-width="2.5"/>`;
+
+    if (D) {
+      // Extension of BC to D
+      s += `<line x1="${B.x}" y1="${B.y}" x2="${D.x}" y2="${D.y}" stroke="#1b365d" stroke-width="2" stroke-dasharray="5 4"/>`;
+      s += `<line x1="${C.x}" y1="${C.y}" x2="${D.x}" y2="${D.y}" stroke="#1b365d" stroke-width="2" stroke-dasharray="5 4"/>`;
+
+      // Transversal line through F, E, D
+      const dx = D.x - F.x, dy = D.y - F.y;
+      const len = Math.hypot(dx, dy) || 1;
+      const ux = dx / len, uy = dy / len;
+      s += `<line x1="${(F.x - ux * 60).toFixed(1)}" y1="${(F.y - uy * 60).toFixed(1)}" x2="${(D.x + ux * 45).toFixed(1)}" y2="${(D.y + uy * 45).toFixed(1)}" stroke="#d96b27" stroke-width="2.4"/>`;
+
+      const segs = [[A,F,'#d96b27'],[F,B,'#2563eb'],[B,D,'#d96b27'],[D,C,'#2563eb'],[C,E,'#d96b27'],[E,A,'#2563eb']];
+      if (traceStep >= 0 && traceStep < 6) {
+        const [u, v, col] = segs[traceStep];
+        s += `<line x1="${u.x}" y1="${u.y}" x2="${v.x}" y2="${v.y}" stroke="${col}" stroke-width="6" stroke-linecap="round" opacity="0.85"/>`;
+      }
+
+      // Point D
+      s += `<circle cx="${D.x.toFixed(1)}" cy="${D.y.toFixed(1)}" r="6" fill="#c0392b" stroke="#fff" stroke-width="2"/>`;
+      s += `<text x="${D.x.toFixed(1)}" y="${(D.y + 20).toFixed(1)}" text-anchor="middle" font-size="13.5" font-weight="800" fill="#c0392b">D（外分点）</text>`;
+
+      const AF = dist(A, F), FB = dist(F, B);
+      const BD = dist(B, D), DC = dist(D, C);
+      const CE = dist(C, E), EA = dist(E, A);
+      const prod = (AF / FB) * (BD / DC) * (CE / EA);
+
+      document.getElementById('cm-formula').innerHTML = `
+        <span style="color:#fbbf24;font-weight:700;">【メネラウスの定理】</span>
+        <span class="frac"><span class="num">AF</span><span class="den">FB</span></span> ×
+        <span class="frac"><span class="num">BD</span><span class="den">DC</span></span> ×
+        <span class="frac"><span class="num">CE</span><span class="den">EA</span></span> =
+        <span class="frac"><span class="num">${AF.toFixed(1)}</span><span class="den">${FB.toFixed(1)}</span></span> ×
+        <span class="frac"><span class="num">${BD.toFixed(1)}</span><span class="den">${DC.toFixed(1)}</span></span> ×
+        <span class="frac"><span class="num">${CE.toFixed(1)}</span><span class="den">${EA.toFixed(1)}</span></span> =
+        <strong style="color:#5eead4;font-size:1.25em;">${prod.toFixed(3)}</strong>
+      `;
+      document.getElementById('cm-tip').innerHTML =
+        `<strong>コツ（キツネの顔）：</strong>直線が辺BCの延長線と交わる外分点 D まで<strong>大回りして戻る</strong>（B → D → C）のがポイント！オレンジの点 F, E を動かして傾きを変えても積は常に 1 です。`;
+    } else {
+      document.getElementById('cm-formula').innerHTML = '直線 FE が辺 BC と平行になりました（少し F か E をずらしてください）。';
+    }
+
+    // Vertices A, B, C
+    [['A', A, 0, -14], ['B', B, -16, 6], ['C', C, 16, 18]].forEach(([lbl, pt, ox, oy]) => {
+      s += `<circle cx="${pt.x}" cy="${pt.y}" r="5.5" fill="#1b365d"/>
+            <text x="${pt.x+ox}" y="${pt.y+oy}" text-anchor="middle" font-size="15" font-weight="800" fill="#1b365d">${lbl}</text>`;
+    });
+
+    // Draggable F and E
+    [['F', F, -18, -4], ['E', E, 18, -4]].forEach(([lbl, pt, ox, oy]) => {
+      s += `<g class="drag-pt" data-cm="${lbl}">
+        <circle cx="${pt.x}" cy="${pt.y}" r="18" fill="transparent"/>
+        <circle cx="${pt.x}" cy="${pt.y}" r="8" fill="#d96b27" stroke="#fff" stroke-width="2.2"/>
+        <text x="${pt.x + ox}" y="${pt.y + oy}" text-anchor="middle" font-size="14" font-weight="800" fill="#d96b27">${lbl}</text>
+      </g>`;
+    });
+  }
+
+  svg.innerHTML = s;
+}
+
+const svgCM = document.getElementById('svg-cm');
+svgCM.addEventListener('pointerdown', e => {
+  const g = e.target.closest('[data-cm]');
+  if (!g) return;
+  dragCMKey = g.getAttribute('data-cm');
+  svgCM.setPointerCapture(e.pointerId);
+});
+svgCM.addEventListener('pointermove', e => {
+  if (!dragCMKey) return;
+  const pt = svgPoint(svgCM, e);
+  if (dragCMKey === 'P') {
+    cevaP = { x: clamp(pt.x, 55, 705), y: clamp(pt.y, 45, 365) };
+  } else if (dragCMKey === 'F') {
+    const { A, B } = cmTri;
+    const dx = B.x - A.x, dy = B.y - A.y;
+    const t = ((pt.x - A.x) * dx + (pt.y - A.y) * dy) / (dx * dx + dy * dy);
+    meneTR = clamp(t, 0.12, 0.88);
+    if (Math.abs(meneTR - meneTQ) < 0.05) meneTR = clamp(meneTQ - 0.06, 0.12, 0.88);
+  } else if (dragCMKey === 'E') {
+    const { A, C } = cmTri;
+    const dx = C.x - A.x, dy = C.y - A.y;
+    const t = ((pt.x - A.x) * dx + (pt.y - A.y) * dy) / (dx * dx + dy * dy);
+    meneTQ = clamp(t, 0.12, 0.88);
+    if (Math.abs(meneTR - meneTQ) < 0.05) meneTQ = clamp(meneTR + 0.06, 0.12, 0.88);
+  }
+  drawCM();
+});
+svgCM.addEventListener('pointerup', () => { dragCMKey = null; });
+svgCM.addEventListener('pointercancel', () => { dragCMKey = null; });
+
+
+// ==================================================
+// TAB 3: CIRCLE THEOREMS (INSCRIBED, TANGENT-CHORD, POWER)
+// ==================================================
+let cirMode = 'inscribed';
+const cirO = { x: 380, y: 205 };
+const cirR = 135;
+
+// Mode 1 angles (radians)
+let angP = -1.2;  // movable point on upper arc
+let angA = 2.35;  // fixed/movable chord endpoint
+let angB = 0.65;  // fixed/movable chord endpoint
+let angQ = 1.55;  // opposite point on lower arc for cyclic quad
+
+// Mode 2 (tangent-chord): tangent at T (bottom, pi/2), A & B movable on circle
+let tanA = -0.35;
+let tanB = -2.15;
+
+// Mode 3 (power of a point): P movable anywhere (inside or outside circle!)
+let powP = { x: 430, y: 215 };
+let dragCirKey = null;
+
+function ptOnCir(ang) {
+  return { x: cirO.x + cirR * Math.cos(ang), y: cirO.y + cirR * Math.sin(ang) };
+}
+
+function setCirMode(m) {
+  cirMode = m;
+  ['inscribed','tangent','power'].forEach(k => {
+    document.getElementById('cir-' + k).className = k === m ? 'btn active-mode' : 'btn secondary';
+  });
+  drawCir();
+}
+
+function circleLineIntersections(P, dirAngle) {
+  const dx = Math.cos(dirAngle), dy = Math.sin(dirAngle);
+  const fx = P.x - cirO.x, fy = P.y - cirO.y;
+  const b = 2 * (fx * dx + fy * dy);
+  const c = fx * fx + fy * fy - cirR * cirR;
+  const disc = b * b - 4 * c;
+  if (disc < 0) return null;
+  const sq = Math.sqrt(disc);
+  const t1 = (-b - sq) / 2;
+  const t2 = (-b + sq) / 2;
+  return [
+    { x: P.x + t1 * dx, y: P.y + t1 * dy },
+    { x: P.x + t2 * dx, y: P.y + t2 * dy }
+  ];
+}
+
+function drawCir() {
+  const svg = document.getElementById('svg-cir');
+  let s = `<defs><pattern id="gr3" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M 25 0 L 0 0 0 25" fill="none" stroke="#edf2f7" stroke-width="0.9"/></pattern></defs>`;
+  s += `<rect width="760" height="400" fill="url(#gr3)"/>`;
+  // Main Circle
+  s += `<circle cx="${cirO.x}" cy="${cirO.y}" r="${cirR}" fill="rgba(29,122,116,0.05)" stroke="#1b365d" stroke-width="2.4"/>`;
+  s += `<circle cx="${cirO.x}" cy="${cirO.y}" r="4" fill="#1b365d"/><text x="${cirO.x + 8}" y="${cirO.y + 4}" font-size="12" font-weight="700" fill="#1b365d">O</text>`;
+
+  if (cirMode === 'inscribed') {
+    const A = ptOnCir(angA), B = ptOnCir(angB), P = ptOnCir(angP), Q = ptOnCir(angQ);
+    // Central angle rays
+    s += `<g stroke="#2563eb" stroke-width="1.6" stroke-dasharray="5 3">
+      <line x1="${cirO.x}" y1="${cirO.y}" x2="${A.x}" y2="${A.y}"/>
+      <line x1="${cirO.x}" y1="${cirO.y}" x2="${B.x}" y2="${B.y}"/>
+    </g>`;
+    // Cyclic quad APBQ
+    s += `<polygon points="${A.x},${A.y} ${P.x},${P.y} ${B.x},${B.y} ${Q.x},${Q.y}" fill="rgba(217,107,39,0.08)" stroke="#1d7a74" stroke-width="2.2"/>`;
+    // Chord AB
+    s += `<line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 3"/>`;
+
+    const degP = angleDeg(A, P, B);
+    const degQ = angleDeg(A, Q, B);
+    const degO = degP * 2;
+
+    // Labels
+    [['A', A, -16, 12], ['B', B, 16, 12]].forEach(([lbl, pt, ox, oy]) => {
+      s += `<circle cx="${pt.x}" cy="${pt.y}" r="5.5" fill="#1b365d"/>
+            <text x="${pt.x+ox}" y="${pt.y+oy}" text-anchor="middle" font-size="14" font-weight="800" fill="#1b365d">${lbl}</text>`;
+    });
+    // Draggable P and Q
+    s += `<g class="drag-pt" data-cir="P">
+      <circle cx="${P.x}" cy="${P.y}" r="18" fill="transparent"/>
+      <circle cx="${P.x}" cy="${P.y}" r="8" fill="#d96b27" stroke="#fff" stroke-width="2.2"/>
+      <text x="${P.x}" y="${P.y - 14}" text-anchor="middle" font-size="13.5" font-weight="800" fill="#d96b27">P (${degP.toFixed(1)}°)</text>
+    </g>`;
+    s += `<g class="drag-pt" data-cir="Q">
+      <circle cx="${Q.x}" cy="${Q.y}" r="18" fill="transparent"/>
+      <circle cx="${Q.x}" cy="${Q.y}" r="8" fill="#1d7a74" stroke="#fff" stroke-width="2.2"/>
+      <text x="${Q.x}" y="${Q.y + 22}" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1d7a74">Q (${degQ.toFixed(1)}°)</text>
+    </g>`;
+
+    document.getElementById('cir-formula').innerHTML = `
+      <span style="color:#fbbf24;font-weight:700;">【円周角の定理】</span> ∠APB = <strong style="color:#fb923c;">${degP.toFixed(1)}°</strong> ＝ 1/2 × 中心角 ∠AOB (${degO.toFixed(1)}°)<br>
+      <span style="color:#5eead4;font-weight:700;">【内接四角形】</span> 対角の和 ∠P + ∠Q = ${degP.toFixed(1)}° + ${degQ.toFixed(1)}° = <strong style="color:#5eead4;">${(degP + degQ).toFixed(1)}°</strong>（常に 180°！）
+    `;
+    document.getElementById('cir-tip').innerHTML =
+      `<strong>動かして確認：</strong>オレンジの点 P を円周上で左右にドラッグしても、<strong>∠APB がピタッと一定のまま</strong>になることを確認しましょう。下の点 Q を動かしても ∠P + ∠Q = 180° が保たれます。`;
+
+  } else if (cirMode === 'tangent') {
+    const T = { x: cirO.x, y: cirO.y + cirR };
+    const A = ptOnCir(tanA), B = ptOnCir(tanB);
+    // Tangent line at bottom T (horizontal)
+    s += `<line x1="120" y1="${T.y}" x2="640" y2="${T.y}" stroke="#c0392b" stroke-width="2.6"/>`;
+    s += `<text x="615" y="${T.y + 18}" font-size="12" font-weight="700" fill="#c0392b">接線 ℓ</text>`;
+
+    // Triangle TAB
+    s += `<polygon points="${T.x},${T.y} ${A.x},${A.y} ${B.x},${B.y}" fill="rgba(217,107,39,0.09)" stroke="#1d7a74" stroke-width="2.2"/>`;
+
+    const Rpt = { x: T.x + 100, y: T.y };
+    const angTan = angleDeg(Rpt, T, A);
+    const angIns = angleDeg(T, B, A);
+
+    s += `<circle cx="${T.x}" cy="${T.y}" r="6" fill="#c0392b" stroke="#fff" stroke-width="2"/>`;
+    s += `<text x="${T.x}" y="${T.y + 20}" text-anchor="middle" font-size="14" font-weight="800" fill="#c0392b">T（接点）</text>`;
+
+    s += `<g class="drag-pt" data-cir="tanA">
+      <circle cx="${A.x}" cy="${A.y}" r="18" fill="transparent"/>
+      <circle cx="${A.x}" cy="${A.y}" r="8" fill="#d96b27" stroke="#fff" stroke-width="2.2"/>
+      <text x="${A.x + 16}" y="${A.y}" font-size="14" font-weight="800" fill="#d96b27">A</text>
+    </g>`;
+    s += `<g class="drag-pt" data-cir="tanB">
+      <circle cx="${B.x}" cy="${B.y}" r="18" fill="transparent"/>
+      <circle cx="${B.x}" cy="${B.y}" r="8" fill="#1d7a74" stroke="#fff" stroke-width="2.2"/>
+      <text x="${B.x - 16}" y="${B.y - 8}" font-size="14" font-weight="800" fill="#1d7a74">B (${angIns.toFixed(1)}°)</text>
+    </g>`;
+
+    document.getElementById('cir-formula').innerHTML = `
+      <span style="color:#fbbf24;font-weight:700;">【接弦定理】</span> 接線と弦 TA がつくる角 = <strong style="color:#fb923c;">${angTan.toFixed(1)}°</strong> ／ 弧 TA に対する円周角 ∠TBA = <strong style="color:#5eead4;">${angIns.toFixed(1)}°</strong>（常に一致！）
+    `;
+    document.getElementById('cir-tip').innerHTML =
+      `<strong>イメージのコツ：</strong>点 A を動かして弦 TA の傾きを変えると、接線との角と ∠TBA が同時に同じ値で変化します。点 B を動かしても ∠TBA は変わりません。`;
+
+  } else {
+    // POWER OF A POINT
+    const P = powP;
+    const dPO = dist(P, cirO);
+    const isInside = dPO < cirR - 4;
+    const isOutside = dPO > cirR + 4;
+
+    // Two secant lines through P aimed toward circle center with +/- spread
+    const baseAng = Math.atan2(cirO.y - P.y, cirO.x - P.x);
+    const maxSpread = isOutside ? Math.asin(clamp((cirR - 14) / dPO, 0.05, 0.95)) : 0.72;
+    const dir1 = isOutside ? baseAng - maxSpread * 0.65 : 0.35;
+    const dir2 = isOutside ? baseAng + maxSpread * 0.55 : -0.68;
+
+    const hit1 = circleLineIntersections(P, dir1);
+    const hit2 = circleLineIntersections(P, dir2);
+
+    if (hit1 && hit2) {
+      const [A, B] = hit1;
+      const [C, D] = hit2;
+      s += `<line x1="${P.x}" y1="${P.y}" x2="${A.x}" y2="${A.y}" stroke="#2563eb" stroke-width="2"/>`;
+      s += `<line x1="${P.x}" y1="${P.y}" x2="${B.x}" y2="${B.y}" stroke="#2563eb" stroke-width="2"/>`;
+      s += `<line x1="${P.x}" y1="${P.y}" x2="${C.x}" y2="${C.y}" stroke="#1d7a74" stroke-width="2"/>`;
+      s += `<line x1="${P.x}" y1="${P.y}" x2="${D.x}" y2="${D.y}" stroke="#1d7a74" stroke-width="2"/>`;
+
+      [['A', A, '#2563eb'], ['B', B, '#2563eb'], ['C', C, '#1d7a74'], ['D', D, '#1d7a74']].forEach(([lbl, pt, col]) => {
+        s += `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="5" fill="${col}" stroke="#fff" stroke-width="1.6"/>`;
+        s += `<text x="${(pt.x + 9).toFixed(1)}" y="${(pt.y - 6).toFixed(1)}" font-size="13" font-weight="800" fill="${col}">${lbl}</text>`;
+      });
+
+      const PA = dist(P, A), PB = dist(P, B);
+      const PC = dist(P, C), PD = dist(P, D);
+      const prod1 = PA * PB;
+      const prod2 = PC * PD;
+      const powerVal = Math.abs(dPO * dPO - cirR * cirR);
+
+      let tanHtml = '';
+      if (isOutside) {
+        const tLen = Math.sqrt(Math.max(0, dPO * dPO - cirR * cirR));
+        const alpha = Math.acos(clamp(cirR / dPO, -1, 1));
+        const angOP = Math.atan2(P.y - cirO.y, P.x - cirO.x);
+        const T = ptOnCir(angOP - alpha);
+        s += `<line x1="${P.x}" y1="${P.y}" x2="${T.x.toFixed(1)}" y2="${T.y.toFixed(1)}" stroke="#c0392b" stroke-width="2.2" stroke-dasharray="5 3"/>`;
+        s += `<circle cx="${T.x.toFixed(1)}" cy="${T.y.toFixed(1)}" r="5.5" fill="#c0392b" stroke="#fff" stroke-width="1.6"/>`;
+        s += `<text x="${(T.x + 8).toFixed(1)}" y="${(T.y - 8).toFixed(1)}" font-size="13" font-weight="800" fill="#c0392b">T(接点)</text>`;
+        tanHtml = ` ＝ <strong style="color:#fca5a5;">PT² = ${(tLen * tLen).toFixed(0)}</strong>`;
+      }
+
+      document.getElementById('cir-formula').innerHTML = `
+        <span style="color:#fbbf24;font-weight:700;">【方べきの定理（Pは円の${isInside?'内側':'外側'}）】</span><br>
+        PA × PB = ${PA.toFixed(1)} × ${PB.toFixed(1)} = <strong style="color:#93c5fd;">${prod1.toFixed(0)}</strong> ／
+        PC × PD = ${PC.toFixed(1)} × ${PD.toFixed(1)} = <strong style="color:#5eead4;">${prod2.toFixed(0)}</strong>${tanHtml}
+        <span style="color:#94a3b8;font-size:0.85em;">（＝ |OP² − R²| = ${powerVal.toFixed(0)}）</span>
+      `;
+      document.getElementById('cir-tip').innerHTML =
+        `<strong>ポイント：</strong>点 P を<strong>円の内側から外側へドラッグしてまたいでみてください！</strong> 内側でも外側でも、さらに接線 PT（赤い点線）を引いたときも、積が常に |OP² − R²| で一致するのが方べきの定理の本質です。`;
+    }
+
+    // Draggable P
+    s += `<g class="drag-pt" data-cir="powP">
+      <circle cx="${P.x}" cy="${P.y}" r="20" fill="transparent"/>
+      <circle cx="${P.x}" cy="${P.y}" r="9" fill="#d96b27" stroke="#fff" stroke-width="2.5"/>
+      <text x="${P.x + 14}" y="${P.y - 10}" font-size="14" font-weight="800" fill="#d96b27">P（ドラッグ）</text>
+    </g>`;
+  }
+
+  svg.innerHTML = s;
+}
+
+const svgCir = document.getElementById('svg-cir');
+svgCir.addEventListener('pointerdown', e => {
+  const g = e.target.closest('[data-cir]');
+  if (!g) return;
+  dragCirKey = g.getAttribute('data-cir');
+  svgCir.setPointerCapture(e.pointerId);
+});
+svgCir.addEventListener('pointermove', e => {
+  if (!dragCirKey) return;
+  const pt = svgPoint(svgCir, e);
+  const a = Math.atan2(pt.y - cirO.y, pt.x - cirO.x);
+  if (dragCirKey === 'P') {
+    // Keep P on upper arc (between -pi and 0.3)
+    if (a < 0.4 && a > -3.0) angP = a;
+  } else if (dragCirKey === 'Q') {
+    if (a > 0.75 && a < 2.25) angQ = a;
+  } else if (dragCirKey === 'tanA') {
+    tanA = clamp(a, -1.2, 1.15);
+  } else if (dragCirKey === 'tanB') {
+    if (a < 1.2 && a > -3.0) tanB = a;
+  } else if (dragCirKey === 'powP') {
+    let nx = clamp(pt.x, 45, 715), ny = clamp(pt.y, 40, 360);
+    // Avoid sitting dead on the circle rim
+    const d = Math.hypot(nx - cirO.x, ny - cirO.y);
+    if (Math.abs(d - cirR) < 10) {
+      const sgn = d >= cirR ? 1 : -1;
+      nx = cirO.x + (cirR + sgn * 12) * Math.cos(a);
+      ny = cirO.y + (cirR + sgn * 12) * Math.sin(a);
+    }
+    powP = { x: nx, y: ny };
+  }
+  drawCir();
+});
+svgCir.addEventListener('pointerup', () => { dragCirKey = null; });
+svgCir.addEventListener('pointercancel', () => { dragCirKey = null; });
+
+
+// ==================================================
+// TAB 4: QUIZ (6 QUESTIONS)
+// ==================================================
+const quizList = [
+  {
+    q: 'Q1. 鈍角三角形において、三角形の「外側」に飛び出す心の組み合わせとして正しいものは？',
+    opts: ['重心 G と 内心 I', '外心 O と 垂心 H', '内心 I と 垂心 H'],
+    ans: 1,
+    exp: '<strong>外心 O と 垂心 H</strong>です。重心 G と内心 I はどんな三角形でも必ず内部にあります。タブ1で「鈍角三角形」を押して確かめてみてください！'
+  },
+  {
+    q: 'Q2. 三角形の外心 O・重心 G・垂心 H が一直線上に並ぶ線（オイラー線）において、線分の長さの比 OG : GH は常にどうなる？',
+    opts: ['1 : 1', '1 : 2', '2 : 1'],
+    ans: 1,
+    exp: '常に <strong>OG : GH = 1 : 2</strong> です（重心 G が O と H を 1 : 2 に内分します）。'
+  },
+  {
+    q: 'Q3. 三角形ABCの辺AB上に点F、辺BC上に点D、辺CA上に点Eがあり、AD・BE・CFが1点Pで交わる。AF=3, FB=2, BD=4, DC=3 のとき、CE : EA は？',
+    opts: ['1 : 2', '2 : 1', '3 : 4'],
+    ans: 0,
+    exp: 'チェバの定理より (3/2) × (4/3) × (CE/EA) = 1 → 2 × (CE/EA) = 1 → CE/EA = 1/2。よって <strong>1 : 2</strong> です。'
+  },
+  {
+    q: 'Q4. 円に内接する四角形 ABCD で、∠A = 72° のとき、向かい合う角 ∠C の大きさは？',
+    opts: ['72°', '108°', '144°'],
+    ans: 1,
+    exp: '円に内接する四角形の対角の和は常に 180° なので、180° − 72° = <strong>108°</strong> です。'
+  },
+  {
+    q: 'Q5. 円の外部の点 P から引いた割線が円と点 A, B で交わり（PA = 4, AB = 5）、P から円に引いた接線の接点を T とするとき、PT の長さは？',
+    opts: ['6', '2√5', '3√2'],
+    ans: 0,
+    exp: 'PB = PA + AB = 4 + 5 = 9（ABをそのまま掛けないよう注意！）。方べきの定理より PT² = PA × PB = 4 × 9 = 36 → PT = <strong>6</strong> です。'
+  },
+  {
+    q: 'Q6. 直角三角形において、外心 O は常にどの位置にある？',
+    opts: ['直角の頂点', '斜辺の中点', '重心と同じ位置'],
+    ans: 1,
+    exp: '直径に対する円周角が 90° なので、斜辺が外接円の直径になり、外心 O は必ず<strong>斜辺の中点</strong>に来ます。'
+  }
+];
+
+function renderQuiz() {
+  document.getElementById('quiz-area').innerHTML = quizList.map((item, i) => `
+    <div class="quiz-box">
+      <div style="font-weight:700;margin-bottom:6px;">${item.q}</div>
+      <div class="btn-row" style="margin:4px 0;">
+        ${item.opts.map((o, j) => `<button class="btn secondary" onclick="ansQuiz(${i},${j})">${o}</button>`).join('')}
+      </div>
+      <div id="qz-res-${i}"></div>
+    </div>
+  `).join('');
+}
+function ansQuiz(i, j) {
+  const ok = j === quizList[i].ans;
+  document.getElementById('qz-res-' + i).innerHTML = `<div class="callout ${ok?'teal':'danger'}" style="margin:6px 0 0;"><strong>${ok?'正解！':'惜しい！'}</strong> ${quizList[i].exp}</div>`;
+}
+
+// Init
+drawCenters();
+drawCM();
+drawCir();
+renderQuiz();
+</script>
+</body>
+</html>
